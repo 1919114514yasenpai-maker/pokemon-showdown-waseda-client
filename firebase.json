@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "://pokemonshowdown.com",
+    "public": "play.pokemonshowdown.com",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -8,4 +8,3 @@
     ]
   }
 }
-
