@@ -16,6 +16,7 @@ jobs:
       - run: npm install
       - run: node build full
       - run: find -L play.pokemonshowdown.com -type l -delete
+      - run: cp ://pokemonshowdown.com ://pokemonshowdown.com || cp ://pokemonshowdown.com ://pokemonshowdown.com
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
