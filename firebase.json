@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "public": "://pokemonshowdown.com",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
+
