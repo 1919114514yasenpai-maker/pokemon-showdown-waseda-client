@@ -15,11 +15,20 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: node build full
-      - run: find -L play.pokemonshowdown.com -type l -delete
-      - run: cp ://pokemonshowdown.com ://pokemonshowdown.com || cp ://pokemonshowdown.com ://pokemonshowdown.com
+      - run: |
+          DIR="://pokemonshowdown.com"
+          find -L "$DIR" -type l -delete
+          if [ -f "$DIR/testclient-new.html" ]; then
+            cp "$DIR/testclient-new.html" "$DIR/index.html"
+          elif [ -f "$DIR/testclient.html" ]; then
+            cp "$DIR/testclient.html" "$DIR/index.html"
+          else
+            ls -la "$DIR"
+          fi
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_POKEMON_SHOWDOWN_WASEDA }}'
           channelId: live
           projectId: pokemon-showdown-waseda
+
