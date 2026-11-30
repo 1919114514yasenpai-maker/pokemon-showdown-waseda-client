@@ -736,14 +736,12 @@ class PSUser extends PSStreamModel<PSLoginState | null> {
 			this.update({ success: true });
 			return;
 		}
-		this.loggingIn = name;
-		this.update(null);
-		PSLoginServer.rawQuery(
-			'getassertion', { userid, challstr: this.challstr }
-		).then(res => {
-			this.handleAssertion(name, res);
-			this.updateRegExp();
-		});
+		
+		PS.send(`/trn ${name}`);
+		this.update({ success: true });
+		return;
+
+
 	}
 	changeNameWithPassword(name: string, password: string, special: PSLoginState = { needsPassword: true }) {
 		this.loggingIn = name;
