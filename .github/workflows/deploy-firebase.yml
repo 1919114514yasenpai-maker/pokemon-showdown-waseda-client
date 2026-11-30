@@ -15,10 +15,10 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: node build full
+      - run: find -L play.pokemonshowdown.com -type l -delete
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_POKEMON_SHOWDOWN_WASEDA }}'
           channelId: live
           projectId: pokemon-showdown-waseda
-
