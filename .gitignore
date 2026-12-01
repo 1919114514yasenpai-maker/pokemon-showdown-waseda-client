@@ -2,7 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 npm-debug.log
-/config/*
 !/config/apiserver-example.mjs
 !/config/apiserver-pm2-example.config.cjs
 !/config/config-example.inc.php
