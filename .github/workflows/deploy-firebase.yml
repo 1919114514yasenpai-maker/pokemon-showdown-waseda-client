@@ -21,13 +21,13 @@ jobs:
           P3="com"
           DIR="${P1}.${P2}.${P3}"
           find -L "$DIR" -type l -delete
-          if [ -f "$DIR/testclient-new.html" ]; then
-            cp "$DIR/testclient-new.html" "$DIR/index.html"
-          elif [ -f "$DIR/testclient.html" ]; then
+          if [ -f "$DIR/testclient.html" ]; then
             cp "$DIR/testclient.html" "$DIR/index.html"
-          else
-            ls -la "$DIR"
+          elif [ -f "$DIR/testclient-new.html" ]; then
+            cp "$DIR/testclient-new.html" "$DIR/index.html"
           fi
+          sed -i 's/sim3\.psim\.us/web-production-e51b720b.up.railway.app/g' "$DIR/index.html"
+          sed -i 's/sim\.smogon\.com/web-production-e51b720b.up.railway.app/g' "$DIR/index.html"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
