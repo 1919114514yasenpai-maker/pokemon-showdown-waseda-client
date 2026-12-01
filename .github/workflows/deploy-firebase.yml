@@ -16,7 +16,10 @@ jobs:
       - run: npm install
       - run: node build full
       - run: |
-          DIR="://pokemonshowdown.com"
+          P1="play"
+          P2="pokemonshowdown"
+          P3="com"
+          DIR="${P1}.${P2}.${P3}"
           find -L "$DIR" -type l -delete
           if [ -f "$DIR/testclient-new.html" ]; then
             cp "$DIR/testclient-new.html" "$DIR/index.html"
@@ -31,4 +34,3 @@ jobs:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_POKEMON_SHOWDOWN_WASEDA }}'
           channelId: live
           projectId: pokemon-showdown-waseda
-
